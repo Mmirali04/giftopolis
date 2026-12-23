@@ -1,17 +1,16 @@
-import { useCallback, useRef, useState } from 'react';
-import { loadCatalog, saveCatalog } from '../lib/catalog.js';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { createSync } from '../lib/sync.js';
 
-// update(fn) меняет список и сразу сохраняет. Вернёт false, если браузер не дал сохранить
+// { catalog, mode, status, update }. Пока список загружается, catalog равен null
 export function useCatalog() {
-  const [catalog, setCatalog] = useState(loadCatalog);
-  const latest = useRef(catalog);
+  const [state, setState] = useState({ catalog: null, mode: null, status: 'ok' });
+  const sync = useRef(null);
 
-  const update = useCallback((change) => {
-    const next = { ...change(latest.current), updated: Date.now() };
-    latest.current = next;
-    setCatalog(next);
-    return saveCatalog(next);
+  useEffect(() => {
+    sync.current = createSync(setState);
+    return () => sync.current.stop();
   }, []);
 
-  return [catalog, update];
+  const update = useCallback((change) => sync.current.update(change), []);
+  return { ...state, update };
 }

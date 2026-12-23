@@ -15,7 +15,12 @@ import MySweets from './components/MySweets.jsx';
 import Toast from './components/Toast.jsx';
 
 export default function App() {
-  const [catalog, updateCatalog] = useCatalog();
+  const { catalog, mode, status, update } = useCatalog();
+  if (!catalog) return <div className="loading" role="status"><div className="env" /><p>Открываю коробку…</p></div>;
+  return <Shop catalog={catalog} sync={{ mode, status }} updateCatalog={update} />;
+}
+
+function Shop({ catalog, sync, updateCatalog }) {
   const { toast, show, hide } = useToast();
   const box = useBox(catalog);
   const [managing, setManaging] = useState(false);
@@ -48,6 +53,7 @@ export default function App() {
           open={managing}
           onClose={() => setManaging(false)}
           catalog={catalog}
+          sync={sync}
           update={updateCatalog}
         />
       )}

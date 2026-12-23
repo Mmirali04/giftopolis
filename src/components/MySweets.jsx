@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { MAX_MARKUP, newId, nextColor, parseCatalogFile, sellPrice } from '../lib/catalog.js';
 import { isEmbedded } from '../lib/env.js';
 import { formatNumber, parsePrice, priceToInput } from '../lib/format.js';
-import { readPhoto } from '../lib/photo.js';
+import { inlinePhotos, readPhoto } from '../lib/photo.js';
+import History from './History.jsx';
 import { BoxRow, ExtraRow, SweetRow } from './ManageRows.jsx';
 import Field from './Field.jsx';
 import GroupSelect from './GroupSelect.jsx';
@@ -12,7 +13,7 @@ const HELLO = 'Впишите название и свою цену, без на
 const BAD_PRICE = 'Впишите цену цифрами, например 8 или 8,50.';
 
 // «Мои сладости»: добавить, поменять цену, убрать
-export default function MySweets({ open, onClose, catalog, update }) {
+export default function MySweets({ open, onClose, catalog, sync, update }) {
   const dialog = useRef(null);
   const nameInput = useRef(null);
   const [message, setMessage] = useState(HELLO);
@@ -103,7 +104,7 @@ export default function MySweets({ open, onClose, catalog, update }) {
   }
 
   async function exportFile() {
-    const text = `${JSON.stringify(catalog, null, 2)}\n`;
+    const text = `${JSON.stringify(await inlinePhotos(catalog), null, 2)}\n`;
     try {
       if (window.showSaveFilePicker) {
         const handle = await window.showSaveFilePicker({
@@ -148,6 +149,7 @@ export default function MySweets({ open, onClose, catalog, update }) {
     onCommit: (v) => save((c) => ({ ...c, contacts: { ...c.contacts, [key]: v } })),
   });
   const groups = groupChoices(catalog.sweets);
+  const shared = sync.mode === 'shared';
   const found = searchSweets(catalog.sweets, query);
 
   return (
@@ -175,6 +177,7 @@ export default function MySweets({ open, onClose, catalog, update }) {
           <p>Прибавляется сама, когда сладость попадает в бокс. Например, {formatNumber(6)} превратится в {formatNumber(sellPrice(6, catalog.markup))}. Боксы и упаковка без наценки.</p>
         </div>
         <p className="msg" role="status">{message}</p>
+        <SyncLine {...sync} />
 
         {catalog.sweets.length > 5 && (
           <label className="mfind">
@@ -226,9 +229,16 @@ export default function MySweets({ open, onClose, catalog, update }) {
           </div>
         </details>
 
+        {shared && (
+          <History
+            onRestore={(old) => save((c) => ({ ...old, version: c.version }), `Список вернулся, сладостей: ${old.sweets.length}.`)}
+            onError={() => setMessage('Не получилось открыть прошлые списки. Проверьте интернет.')}
+          />
+        )}
+
         <details>
           <summary>Копия в файл</summary>
-          <p>Список хранится в этом браузере на этом устройстве. Файл поможет перенести его на другое.</p>
+          <p>{shared ? 'Список общий и хранится в базе. Файл пригодится как запасная копия.' : 'Список хранится в этом браузере на этом устройстве. Файл поможет перенести его на другое.'}</p>
           <div className="files">
             {!isEmbedded && <button className="btn quiet" onClick={exportFile}>Сохранить файл</button>}
             <label className="btn quiet">Загрузить из файла<input className="vh" type="file" accept=".json,.js" onChange={importFile} /></label>
@@ -240,4 +250,17 @@ export default function MySweets({ open, onClose, catalog, update }) {
       </div>
     </dialog>
   );
+}
+
+const SYNC_TEXT = {
+  ok: 'Список общий: изменения видят все.',
+  saving: 'Сохраняю для всех…',
+  offline: 'Нет связи. Сохраню для всех, как только появится интернет. Не закрывайте страницу.',
+  'too-big': 'Не сохранилось: слишком большое фото или список. Попробуйте добавлять по одному.',
+};
+
+function SyncLine({ mode, status }) {
+  if (status === 'no-db') return <p className="sync bad">База данных не подключена: изменения видны только в этом браузере.</p>;
+  if (mode !== 'shared') return null;
+  return <p className={`sync${status === 'offline' || status === 'too-big' ? ' bad' : ''}`} role="status">{SYNC_TEXT[status]}</p>;
 }
