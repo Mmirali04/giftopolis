@@ -2,6 +2,7 @@
 import { packBox } from './box.js';
 import { formatMoney } from './format.js';
 import { isLive } from './env.js';
+import { OWNER_ONLY } from '../config.js';
 
 export const hasCard = (order) => order.extras.some((e) => e.look === 'card');
 
@@ -19,7 +20,8 @@ export function orderText(state, order, currency) {
     ...(state.n > 1 ? ['', `Один бокс: ${money(order.one)}`, `Количество боксов: ${state.n}`] : []),
     '',
     `ИТОГО: ${money(order.total)}`,
-    ...(isLive ? ['', `Мой бокс: ${origin}${pathname}#${packBox(state)}`] : []),
+    // пока сайт только для хозяина, ссылку на него в заказ не кладём: там видны цены без наценки
+    ...(isLive && !OWNER_ONLY ? ['', `Мой бокс: ${origin}${pathname}#${packBox(state)}`] : []),
   ]
     .join('\n')
     .replace(/\u00a0/g, ' ');

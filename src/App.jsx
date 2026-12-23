@@ -18,7 +18,7 @@ export default function App() {
   const [catalog, updateCatalog] = useCatalog();
   const { toast, show, hide } = useToast();
   const box = useBox(catalog);
-  const [managing, setManaging] = useState(isOwner && window.location.hash === '#moi');
+  const [managing, setManaging] = useState(false);
   const openManager = isOwner ? () => setManaging(true) : null;
 
   // пришли по ссылке на готовый бокс: сразу показываем чек
@@ -27,13 +27,8 @@ export default function App() {
       document.getElementById('order')?.scrollIntoView({ behavior: 'instant' });
     }
     const pause = () => document.body.classList.toggle('paused', document.hidden);
-    const openByHash = () => isOwner && window.location.hash === '#moi' && setManaging(true);
     document.addEventListener('visibilitychange', pause);
-    window.addEventListener('hashchange', openByHash);
-    return () => {
-      document.removeEventListener('visibilitychange', pause);
-      window.removeEventListener('hashchange', openByHash);
-    };
+    return () => document.removeEventListener('visibilitychange', pause);
   }, []);
 
   return (
