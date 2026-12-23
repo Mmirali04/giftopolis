@@ -11,6 +11,8 @@ export default function Builder({ catalog, box, onManage }) {
   const Title = SHOW_HERO ? 'h2' : 'h1'; // на странице всегда один главный заголовок
   const section = useRef(null);
   const [inView, setInView] = useState(false);
+  const look = useRef(null);
+  const [stuck, setStuck] = useState(false);
   const { state, order } = box;
   const { currency } = catalog;
   const count = state.items.length;
@@ -23,6 +25,21 @@ export default function Builder({ catalog, box, onManage }) {
     return () => io.disconnect();
   }, []);
 
+  // коробка прилипла к верху экрана: она сдвинулась относительно полки рядом с ней
+  useEffect(() => {
+    const check = () => {
+      const shift = look.current.getBoundingClientRect().top - look.current.parentElement.getBoundingClientRect().top;
+      setStuck(shift > 1);
+    };
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    return () => {
+      window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
+    };
+  }, [count]);
+
   return (
     <section className={`build wrap${SHOW_HERO ? '' : ' first-screen'}`} aria-labelledby="bh" ref={section}>
       <header>
@@ -33,7 +50,7 @@ export default function Builder({ catalog, box, onManage }) {
         )}
       </header>
       <div className="grid">
-        <div className="look">
+        <div className={`look${count ? ' filled' : ''}${stuck ? ' stuck' : ''}`} ref={look}>
           <BoxView catalog={catalog} box={box} />
           <div className="meter">
             В боксе {count} {plural(count, 'сладость', 'сладости', 'сладостей')}
