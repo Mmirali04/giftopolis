@@ -57,7 +57,7 @@ export default function Shelf({ catalog, box, onManage }) {
           />
         ))}
         {onManage && (
-          <button className="card newcard" onClick={onManage}><span>+</span>Добавить свою сладость</button>
+          <button className="card newcard" onClick={onManage}><span>+</span>Добавить</button>
         )}
       </div>
     </>
