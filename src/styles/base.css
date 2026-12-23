@@ -1,0 +1,54 @@
+/* Шрифты и цвета, общие для сайта и страницы цен */
+@font-face{font-family:Dela;src:url(../assets/fonts/dela-cyrillic.woff2) format("woff2");font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Dela;src:url(../assets/fonts/dela-latin.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:Dela;src:url(../assets/fonts/dela-latin-ext.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA}
+@font-face{font-family:Golos;src:url(../assets/fonts/golos-cyrillic.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Golos;src:url(../assets/fonts/golos-cyrillic-ext.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0460-052F,U+20B4}
+@font-face{font-family:Golos;src:url(../assets/fonts/golos-latin.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:Golos;src:url(../assets/fonts/golos-latin-ext.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:PTM;src:url(../assets/fonts/ptmono-cyrillic.woff2) format("woff2");font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:PTM;src:url(../assets/fonts/ptmono-cyrillic-ext.woff2) format("woff2");font-display:swap;unicode-range:U+0460-052F}
+@font-face{font-family:PTM;src:url(../assets/fonts/ptmono-latin.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
+
+:root{
+  color-scheme:light;
+  --canvas:#DCE9D1;      /* фисташка */
+  --canvas-2:#C9DBBB;
+  --panel:#F3F8EC;
+  --pink:#F2A9BA;        /* картон коробки */
+  --pink-2:#E58CA2;
+  --pink-soft:#FBE3E7;
+  --accent:#BE1637;      /* вишня: кнопки, лента, итог */
+  --accent-hover:#9C0F2B;
+  --ink:#35191A;         /* какао */
+  --ink-2:#6A4743;
+  --line:#8A6F69;
+  --display:Dela,"Arial Black",Impact,sans-serif;
+  --body:Golos,"Segoe UI",system-ui,sans-serif;
+  --mono:PTM,Consolas,"Courier New",monospace;
+  --out:cubic-bezier(.2,.8,.2,1);
+  --pop:cubic-bezier(.3,1.5,.5,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:hidden;overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:75px;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:hidden;overflow-x:clip;background:var(--canvas);color:var(--ink);font:16px/1.5 var(--body);-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul,ol,figure,fieldset{margin:0;padding:0;border:0}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;text-wrap:balance}
+ul,ol{list-style:none}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}
+.art{display:block;width:100%;height:100%}
+.art.photo{object-fit:cover;border-radius:22%}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:14px;background:var(--accent);color:#FFF6F0;font-weight:700;font-size:17px;line-height:1.2;text-decoration:none;text-align:center;transition:background .25s var(--out),transform .25s var(--out)}
+.btn:hover{background:var(--accent-hover);transform:translateY(-2px)}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn.quiet{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.quiet:hover{background:rgba(53,25,26,.07)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important;transition-delay:0s!important}
+}
