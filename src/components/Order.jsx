@@ -1,4 +1,5 @@
 import Receipt from './Receipt.jsx';
+import { focusBoxPrice } from './BoxPrice.jsx';
 import { contactLinks, copyText, orderText } from '../lib/order.js';
 
 export default function Order({ catalog, box, showToast }) {
@@ -14,6 +15,7 @@ export default function Order({ catalog, box, showToast }) {
     }
     if (channel === 'tg' || channel === 'wa') return; // там текст уже в ссылке
     if (!(await copyText(text))) showToast('Не получилось скопировать. Сделайте снимок чека.');
+    else if (!order.boxPrice) showToast('Заказ скопирован, но без цены бокса.', 'Вписать', focusBoxPrice);
     else showToast(channel === 'ig' ? 'Заказ скопирован. Вставьте его в чат Instagram.' : 'Заказ скопирован. Вставьте его в чат.');
   }
 

@@ -1,15 +1,16 @@
 import { useRef, useState } from 'react';
 import Art from './Art.jsx';
-import { formatNumber } from '../lib/format.js';
+import { formatNumber, shortCurrency } from '../lib/format.js';
 
-// Примерная ширина «15,50 сомони» в размерах цифры: по ней стили подбирают шрифт, чтобы всё было в одну строку
-const priceLength = (number, currency) =>
-  [...number].reduce((sum, c) => sum + (/\d/.test(c) ? 0.63 : 0.3), 0) + 0.25 + currency.length * 0.47;
+// Примерная ширина «15,50 смн» в размерах цифры: по ней стили подбирают шрифт, чтобы всё было в одну строку
+const priceLength = (number, unit) =>
+  [...number].reduce((sum, c) => sum + (/\d/.test(c) ? 0.63 : 0.3), 0) + 0.25 + unit.length * 0.52;
 
 export default function SweetCard({ sweet, price, currency, qty, onAdd, onRemove, onQty }) {
   const pic = useRef(null);
   const [draft, setDraft] = useState(null); // что человек сейчас печатает
   const number = formatNumber(price);
+  const unit = shortCurrency(currency);
   const add = () => onAdd(pic.current.querySelector('.art'));
   const commit = () => {
     if (draft === null) return;
@@ -22,7 +23,7 @@ export default function SweetCard({ sweet, price, currency, qty, onAdd, onRemove
       <button className="pic" tabIndex={-1} aria-hidden="true" ref={pic} onClick={add}><Art item={sweet} /></button>
       <h4>{sweet.name}</h4>
       <div className="foot">
-        <span className="price" style={{ '--len': priceLength(number, currency) }}><b>{number}</b> <i>{currency}</i></span>
+        <span className="price" style={{ '--len': priceLength(number, unit) }}><b>{number}</b> <i>{unit}</i></span>
         <div className="step" role="group" aria-label={sweet.name}>
           <button className="minus" aria-label={`Убрать: ${sweet.name}`} onClick={onRemove}>−</button>
           <input

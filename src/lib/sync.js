@@ -148,8 +148,8 @@ export function createSync(onChange) {
   const onLeave = (e) => { if (mode === 'shared' && pending.length) e.preventDefault(); };
   window.addEventListener('beforeunload', onLeave);
 
-  // на своём компьютере сервера нет, поэтому ответа не ждём
-  if (!isLive) goLocal('ok');
+  // сервер есть на размещённом сайте и при npm run dev (см. vite.config.js), в остальных случаях ответа не ждём
+  if (!isLive && !import.meta.env.DEV) goLocal('ok');
   else run();
 
   return {

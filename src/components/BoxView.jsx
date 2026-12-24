@@ -18,9 +18,7 @@ const SHREDS = Array.from({ length: 90 }, (_, i) => {
 export default function BoxView({ catalog, box }) {
   const slots = useRef(null);
   const { state, order, flight, removeItem } = box;
-  const { cols, rows, shapeCols, shapeRows } = boxGrid(order.box.capacity, state.items.length);
-  const index = catalog.boxes.indexOf(order.box);
-  const size = `${(catalog.boxes.length > 1 ? 0.8 + (0.2 * index) / (catalog.boxes.length - 1) : 1) * 100}%`;
+  const { cols, rows } = boxGrid(state.items.length);
   const looks = order.extras.map((e) => e.look);
   const classes = [
     'box',
@@ -39,7 +37,7 @@ export default function BoxView({ catalog, box }) {
 
   return (
     <div className="boxarea">
-      <div className={classes} style={{ '--cols': cols, '--rows': rows, '--shape': `${shapeCols}/${shapeRows}`, '--bw': size, '--bh': size }}>
+      <div className={classes} style={{ '--cols': cols, '--rows': rows }}>
         <div className="floor">
           <div className="holes" />
           <svg className="shred" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">

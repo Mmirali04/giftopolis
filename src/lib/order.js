@@ -13,7 +13,7 @@ export function orderText(state, order, currency) {
   return [
     'Здравствуйте! Хочу заказать бокс.',
     '',
-    `Бокс «${order.box.name}»: ${money(order.box.price)}`,
+    ...(order.boxPrice ? [`Бокс: ${money(order.boxPrice)}`] : []),
     ...order.lines.map((l) => `• ${l.name} × ${l.n} = ${money(l.sum)}`),
     ...order.extras.map((e) => `• ${e.name}: ${money(e.price)}`),
     ...(hasCard(order) && text ? [`Текст открытки: ${text}`] : []),

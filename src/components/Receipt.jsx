@@ -1,4 +1,5 @@
 import { formatNumber } from '../lib/format.js';
+import { focusBoxPrice } from './BoxPrice.jsx';
 import { hasCard } from '../lib/order.js';
 
 const Row = ({ label, children }) => <div className="row"><span>{label}</span><b>{children}</b></div>;
@@ -9,7 +10,7 @@ export default function Receipt({ state, order, currency }) {
     <div className="paper">
       <div className="receipt">
         <h3>Giftopolis</h3>
-        <Row label={`Бокс «${order.box.name}»`}>{formatNumber(order.box.price)}</Row>
+        <Row label="Бокс">{order.boxPrice ? formatNumber(order.boxPrice) : <a href="#boxprice" onClick={(e) => { e.preventDefault(); focusBoxPrice(); }}>вписать цену</a>}</Row>
         {order.lines.map((l) => (
           <Row key={l.id} label={l.n > 1 ? `${l.name} × ${l.n}` : l.name}>{formatNumber(l.sum)}</Row>
         ))}

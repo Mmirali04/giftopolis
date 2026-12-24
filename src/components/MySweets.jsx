@@ -4,7 +4,7 @@ import { isEmbedded } from '../lib/env.js';
 import { formatNumber, parsePrice, priceToInput } from '../lib/format.js';
 import { inlinePhotos, readPhoto } from '../lib/photo.js';
 import History from './History.jsx';
-import { BoxRow, ExtraRow, SweetRow } from './ManageRows.jsx';
+import { ExtraRow, SweetRow } from './ManageRows.jsx';
 import Field from './Field.jsx';
 import GroupSelect from './GroupSelect.jsx';
 import { groupChoices, searchSweets } from '../lib/groups.js';
@@ -174,7 +174,7 @@ export default function MySweets({ open, onClose, catalog, sync, update }) {
         </form>
         <div className="markup">
           <Field label="Наценка, %" inputMode="decimal" maxLength={6} value={priceToInput(catalog.markup)} onCommit={setMarkup} />
-          <p>Прибавляется сама, когда сладость попадает в бокс. Например, {formatNumber(6)} превратится в {formatNumber(sellPrice(6, catalog.markup))}. Боксы и упаковка без наценки.</p>
+          <p>Прибавляется сама, когда сладость попадает в бокс. Например, {formatNumber(6)} превратится в {formatNumber(sellPrice(6, catalog.markup))}. Бокс и упаковка без наценки.</p>
         </div>
         <p className="msg" role="status">{message}</p>
         <SyncLine {...sync} />
@@ -201,14 +201,6 @@ export default function MySweets({ open, onClose, catalog, sync, update }) {
         {catalog.sweets.some((s) => s.sample) && (
           <button className="btn quiet" id="nosample" onClick={() => save((c) => ({ ...c, sweets: c.sweets.filter((s) => !s.sample) }), 'Примеры убраны. Добавьте свои сладости.')}>Убрать все примеры</button>
         )}
-
-        <details>
-          <summary>Боксы: размеры и цены</summary>
-          <div className="rows">
-            {catalog.boxes.map((b) => <BoxRow key={b.id} {...rowProps('boxes', b)} only={catalog.boxes.length === 1} />)}
-          </div>
-          <button className="btn quiet" onClick={() => append('boxes', { name: 'Новый бокс', price: 0, capacity: 20 })}>Добавить бокс</button>
-        </details>
 
         <details>
           <summary>Упаковка</summary>

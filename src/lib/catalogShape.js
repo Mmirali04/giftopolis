@@ -2,6 +2,9 @@
 const COLORS = ['#C2183B', '#2F7FA8', '#E0A92E', '#4E8C6A', '#7E57B5', '#F2762E', '#7A3B2A', '#E77E96'];
 const DEFAULT_MARKUP = 30; // для списков, сохранённых до появления наценки
 export const MAX_MARKUP = 500;
+// Готовых боксов больше нет, цену бокса вписывают при сборке. Строка осталась для вкладок,
+// открытых до обновления: без неё они примут общий список за испорченный
+const OLD_BOXES = [{ id: 'box', name: 'Бокс', price: 0, capacity: 20 }];
 const LOOKS = ['ribbon', 'card', 'filler'];
 
 export const findById = (list, id) => list.find((x) => x.id === id);
@@ -24,7 +27,7 @@ const amount = (v) => (Number.isFinite(Number(v)) && Number(v) >= 0 ? Number(v) 
 
 // Приводит любые входные данные к правильному виду. Без списков вернёт null
 export function sanitizeCatalog(raw) {
-  if (!raw || ![raw.sweets, raw.boxes, raw.extras].every(Array.isArray) || !raw.boxes.length) return null;
+  if (!raw || ![raw.sweets, raw.extras].every(Array.isArray)) return null;
   const list = (items, extra) => {
     const seen = new Set();
     return items
@@ -56,7 +59,7 @@ export function sanitizeCatalog(raw) {
       whatsapp: text(raw.contacts?.whatsapp, 40),
     },
     note: text(raw.note, 140),
-    boxes: list(raw.boxes, (b) => ({ capacity: Math.min(200, Math.round(amount(b.capacity))) })),
+    boxes: OLD_BOXES,
     sweets: list(raw.sweets, (s) => ({
       group: text(s.group, 40),
       art: text(s.art, 20) || 'bar',

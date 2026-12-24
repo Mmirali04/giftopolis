@@ -40,21 +40,6 @@ export function SweetRow({ item, groups, fresh, expanded, onExpand, onPhoto, onP
   );
 }
 
-export function BoxRow({ item, fresh, only, onPatch, onRemove, onMessage }) {
-  const setCapacity = (text) => {
-    const n = /^\d+$/.test(text) ? Number(text) : -1;
-    if (n < 0 || n > 200) return onMessage('Нужно число от 0 до 200. Это подсказка для клиента, положить можно и больше.');
-    return onPatch({ capacity: n }, `Сохранено: ${item.name}.`);
-  };
-  return (
-    <div className={`r nopic${fresh ? ' fresh' : ''}`}>
-      <NameAndPrice item={item} min={0} onPatch={onPatch} onMessage={onMessage} />
-      <Field label="Примерно сладостей" inputMode="numeric" maxLength={3} value={item.capacity} onCommit={setCapacity} />
-      <DeleteButton item={item} blocked={only && 'Нужен хотя бы один бокс.'} onRemove={onRemove} onMessage={onMessage} />
-    </div>
-  );
-}
-
 export function ExtraRow({ item, fresh, onPatch, onRemove, onMessage }) {
   return (
     <div className={`r nopic${fresh ? ' fresh' : ''}`}>
@@ -93,7 +78,7 @@ function Select({ options, value, onChange }) {
 }
 
 // Удаляет со второго нажатия
-function DeleteButton({ item, wide, blocked, onRemove, onMessage }) {
+function DeleteButton({ item, wide, onRemove, onMessage }) {
   const [sure, setSure] = useState(false);
   useEffect(() => {
     if (!sure) return undefined;
@@ -102,7 +87,6 @@ function DeleteButton({ item, wide, blocked, onRemove, onMessage }) {
   }, [sure]);
 
   const click = () => {
-    if (blocked) return onMessage(blocked);
     if (sure) return onRemove();
     setSure(true);
     return onMessage(`Удалить «${item.name}»? Нажмите ещё раз.`);

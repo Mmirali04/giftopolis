@@ -58,7 +58,7 @@ export function useBox(catalog) {
     setQty,
     removeOne: (id) => setQty(id, read().items.filter((i) => i.id === id).length - 1),
     removeItem: (k) => write({ items: read().items.filter((i) => i.k !== k) }),
-    setBox: (id) => write({ box: id }),
+    setBoxPrice: (boxPrice) => write({ boxPrice }),
     toggleExtra: (id) => {
       const { extras } = read();
       write({ extras: extras.includes(id) ? extras.filter((x) => x !== id) : [...extras, id] });

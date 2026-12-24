@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import BoxView from './BoxView.jsx';
-import SizePicker from './SizePicker.jsx';
+import BoxPrice from './BoxPrice.jsx';
 import Shelf from './Shelf.jsx';
 import Extras from './Extras.jsx';
 import Total from './Total.jsx';
@@ -16,7 +16,7 @@ export default function Builder({ catalog, box, onManage }) {
   const { state, order } = box;
   const { currency } = catalog;
   const count = state.items.length;
-  const hasSamples = [...catalog.sweets.filter((s) => !s.hidden), ...catalog.boxes].some((x) => x.sample);
+  const hasSamples = catalog.sweets.some((s) => s.sample && !s.hidden);
 
   // нижняя панель с ценой на телефоне видна, только пока человек собирает бокс
   useEffect(() => {
@@ -46,7 +46,7 @@ export default function Builder({ catalog, box, onManage }) {
         <Title id="bh">Что положим?</Title>
         <p>Нажимайте на сладости или впишите количество. Цена посчитается сама.</p>
         {onManage && hasSamples && (
-          <span className="sample">Есть сладости или боксы с ценой для примера. Поставьте свои в «Моих сладостях».</span>
+          <span className="sample">Есть сладости с ценой для примера. Поставьте свои в «Моих сладостях».</span>
         )}
       </header>
       <div className="grid">
@@ -61,7 +61,7 @@ export default function Builder({ catalog, box, onManage }) {
           </div>
         </div>
         <div className="pick">
-          <SizePicker boxes={catalog.boxes} currency={currency} selected={state.box} onSelect={box.setBox} />
+          <BoxPrice value={state.boxPrice} currency={currency} onChange={box.setBoxPrice} />
           <Shelf catalog={catalog} box={box} onManage={onManage} />
           <Extras catalog={catalog} box={box} />
         </div>

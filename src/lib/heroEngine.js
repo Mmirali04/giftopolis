@@ -14,7 +14,6 @@ export function createHeroEngine(root) {
   }));
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   let towers = [];
-  let box = { name: '', price: 0 };
   let lastText = '';
   let loadK = 0;
   let target = 0;
@@ -24,7 +23,7 @@ export function createHeroEngine(root) {
   let lastTime = 0;
 
   function paint(p) {
-    let sum = box.price;
+    let sum = 0;
     let count = 0;
     towers.forEach((t) => {
       const k = smooth(span(p, t.from, t.from + 0.1));
@@ -45,7 +44,7 @@ export function createHeroEngine(root) {
     const bowK = b <= 0 ? 0 : 1 + 2.7 * (b - 1) ** 3 + 1.7 * (b - 1) ** 2;
     bow.setAttribute('transform', `translate(${(500 * (1 - bowK)).toFixed(1)} ${(490 * (1 - bowK)).toFixed(1)}) scale(${Math.max(0.0001, bowK).toFixed(4)})`);
 
-    const line = `Бокс «${box.name}» и ${count} ${plural(count, 'сладость', 'сладости', 'сладостей')}`;
+    const line = `В боксе ${count} ${plural(count, 'сладость', 'сладости', 'сладостей')}`;
     const text = formatNumber(sum);
     if (text + line !== lastText) {
       lastText = text + line;
@@ -106,8 +105,7 @@ export function createHeroEngine(root) {
   if (!still.matches) introRaf = requestAnimationFrame(intro(performance.now()));
 
   return {
-    setPrices(list, nextBox) {
-      box = nextBox;
+    setPrices(list) {
       towers = list.map((t, i) => ({
         els: [...root.querySelectorAll(`[data-tower="${t.name}"]`)],
         price: t.price,

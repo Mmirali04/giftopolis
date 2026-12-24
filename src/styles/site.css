@@ -54,17 +54,11 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .pick h3{font-size:25px;margin:46px 0 16px}
 .pick>:first-child h3,.pick h3:first-child{margin-top:0}
 
-.sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.size{position:relative;display:block;cursor:pointer}
-.size input{position:absolute;opacity:0;inset:0}
-.size span{display:flex;flex-direction:column;gap:3px;height:100%;padding:16px 18px;border-radius:18px;background:var(--panel);box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .25s var(--out),background .25s var(--out)}
-.size b{font-size:18px}
-.size em{font-style:normal;font-size:15px;color:var(--ink-2)}
-.size u{text-decoration:none;font:16px var(--mono);margin-top:6px}
-.size:hover span{box-shadow:inset 0 0 0 2px var(--pink-2)}
-.size input:checked+span{background:var(--pink);box-shadow:inset 0 0 0 2px var(--ink)}
-.size input:checked+span em{color:var(--ink)}
-.size input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
+.boxprice{display:flex;align-items:baseline;gap:10px;max-width:340px;padding:12px 18px;border-radius:18px;background:#FDFFFA;box-shadow:inset 0 0 0 2px var(--line)}
+.boxprice:focus-within{outline:3px solid var(--accent);outline-offset:3px}
+.boxprice input{flex:1;min-width:0;height:40px;padding:0;border:0;background:none;outline:0;font-weight:700;font-size:26px}
+.boxprice input::placeholder{font-weight:400;font-size:18px;color:var(--ink-2);opacity:1}
+.boxprice span{font-size:17px;color:var(--ink-2)}
 
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .chip{min-height:44px;padding:8px 16px;border-radius:12px;font-weight:600;font-size:15px;box-shadow:inset 0 0 0 1.5px var(--line);transition:background .2s var(--out),color .2s var(--out)}
@@ -96,13 +90,13 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 /* цена всегда внизу слева, в одной строке с кнопками */
 .card{container-type:inline-size}
 /* цена и валюта в одну строку: чем длиннее цена и уже карточка, тем мельче шрифт */
-.card .price{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.25em;font:max(12px,min(19px,(100cqi - 124px) / var(--len)))/1.15 var(--body);color:var(--ink-2);white-space:nowrap}
+.card .price{flex:1;min-width:0;display:flex;align-items:baseline;column-gap:.25em;font:max(10px,min(19px,(100cqi - 124px) / var(--len)))/1.15 var(--body);color:var(--ink-2);white-space:nowrap}
 .card .price b{color:var(--ink)}
-.card .price i{font-style:normal;font-size:.76em}
+.card .price i{font-style:normal;font-size:.8em}
 /* узкая карточка: кнопки компактнее, минус нажимается и левее своего значка */
 @container (max-width:190px){
   .card .foot{gap:2px}
-  .card .price{font-size:max(12px,min(17px,(100cqi - 78px) / var(--len)))}
+  .card .price{font-size:max(10px,min(17px,(100cqi - 78px) / var(--len)))}
   .card .step .minus{width:20px;position:relative}.card .step .minus::after{content:"";position:absolute;inset:0 0 0 -16px}
   .card .step .plus{width:32px;font-size:22px}
   .card .qty{width:24px;font-size:14px;letter-spacing:-.02em}
@@ -128,7 +122,7 @@ textarea{width:100%;min-height:84px;resize:vertical;padding:12px 14px;border-rad
 
 /* коробка сверху */
 .boxarea{position:relative;display:grid;place-items:center;aspect-ratio:4/3.25}
-.box{--bw:100%;position:relative;width:var(--bw);transition:width .5s var(--out);aspect-ratio:var(--shape);background:var(--pink);border-radius:20px;padding:0;box-shadow:0 18px 34px -14px rgba(53,25,26,.45);border:17px solid var(--pink)}
+.box{position:relative;width:100%;aspect-ratio:5/4;background:var(--pink);border-radius:20px;padding:0;box-shadow:0 18px 34px -14px rgba(53,25,26,.45);border:17px solid var(--pink)}
 .box::before{content:"";position:absolute;inset:-17px;border-radius:20px;border:2px solid var(--pink-2);pointer-events:none}
 .floor{position:absolute;inset:0;border-radius:7px;background:#FFF1EC;box-shadow:inset 0 7px 16px rgba(53,25,26,.28),inset 0 0 0 2px var(--pink-2);overflow:hidden}
 .holes{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#F6D8D6 0 33%,transparent 34%);background-size:calc(100%/var(--cols)) calc(100%/var(--rows))}
@@ -225,7 +219,7 @@ footer ul{display:flex;gap:22px;flex-wrap:wrap}
   /* в Safari страница видна и под адресной строкой: закрываем полоску над коробкой */
   .look.stuck::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:140px;background:var(--canvas)}
   .boxarea{height:clamp(140px,22svh,210px);aspect-ratio:auto}
-  .box{width:auto;height:var(--bh,100%);border-width:11px;border-radius:15px}
+  .box{width:auto;height:100%;border-width:11px;border-radius:15px}
   .box::before{inset:-11px;border-radius:15px}
   .bow{right:-10px;top:-10px}
   .note{left:-34px;bottom:-8px;width:38%;font-size:10px;padding:5px 7px}
@@ -233,9 +227,7 @@ footer ul{display:flex;gap:22px;flex-wrap:wrap}
   .live-total{display:none}
   .meter{margin-top:10px;font-size:14px}
   .pick h3{margin:36px 0 14px;font-size:23px}
-  .sizes{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-  .size span{padding:12px 11px;border-radius:15px}
-  .size b{font-size:15px}.size em{font-size:13px}.size u{font-size:13px}
+  .boxprice{max-width:none}.boxprice input{scroll-margin-top:340px}
   .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:4px 16px;scrollbar-width:none}
   .chip{flex:none}
   .shelf{gap:8px;margin-inline:-4px}

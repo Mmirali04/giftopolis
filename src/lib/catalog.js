@@ -1,6 +1,6 @@
 // Список сладостей в браузере: загрузка, обновление, сохранение
 import defaults from '../data/catalog.json';
-import { findById, sanitizeCatalog } from './catalogShape.js';
+import { sanitizeCatalog } from './catalogShape.js';
 
 export * from './catalogShape.js';
 
@@ -25,10 +25,6 @@ function mergeSweets(saved, base) {
 function upgrade(saved, base) {
   const next = { ...saved, version: base.version };
   if (saved.version < 2) next.sweets = mergeSweets(saved, base);
-  if (saved.version < 3) {
-    // новые цены трёх основных боксов
-    next.boxes = saved.boxes.map(({ sample, ...b }) => ({ ...b, price: findById(base.boxes, b.id)?.price ?? b.price }));
-  }
   return next;
 }
 

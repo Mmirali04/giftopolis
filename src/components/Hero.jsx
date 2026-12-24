@@ -16,7 +16,6 @@ const SPRINKLES = Array.from({ length: 14 }, (_, i) => ({
 export default function Hero({ catalog }) {
   const root = useRef(null);
   const engine = useRef(null);
-  const box = catalog.boxes[Math.min(1, catalog.boxes.length - 1)];
   const towers = useMemo(() => heroTowers(catalog.sweets, catalog.markup), [catalog.sweets, catalog.markup]);
 
   useEffect(() => {
@@ -24,7 +23,7 @@ export default function Hero({ catalog }) {
     return () => engine.current.destroy();
   }, []);
 
-  useEffect(() => engine.current.setPrices(towers, box), [towers, box]);
+  useEffect(() => engine.current.setPrices(towers), [towers]);
 
   return (
     <header className="hero" id="top" ref={root}>

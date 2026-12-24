@@ -5,11 +5,6 @@
   "markup": 30,
   "contacts": {"instagram": "", "telegram": "", "whatsapp": ""},
   "note": "Доставку обсудим в переписке.",
-  "boxes": [
-    {"id": "s", "name": "Маленький", "price": 40, "capacity": 12},
-    {"id": "m", "name": "Средний", "price": 80, "capacity": 20},
-    {"id": "l", "name": "Большой", "price": 100, "capacity": 30}
-  ],
   "sweets": [
     {"id": "snik", "name": "Сникерс", "price": 8, "group": "Батончики", "art": "bar", "color": "#7A3B2A", "photo": "photos/snik.webp", "sample": true},
     {"id": "bou", "name": "Баунти", "price": 9, "group": "Батончики", "art": "bar", "color": "#2F7FA8", "photo": "photos/bou.webp", "sample": true},

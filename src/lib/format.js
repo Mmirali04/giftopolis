@@ -7,6 +7,9 @@ export const formatNumber = (n) => {
   });
 };
 
+// Для карточек, где мало места
+export const shortCurrency = (currency) => (currency.toLowerCase() === 'сомони' ? 'смн' : currency);
+
 export const formatMoney = (n, currency) => `${formatNumber(n)}\u00a0${currency}`;
 
 export const plural = (n, one, few, many) => {

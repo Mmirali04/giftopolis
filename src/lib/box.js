@@ -8,8 +8,8 @@ let counter = 0;
 // k: постоянный ключ конкретной штуки в коробке, id: какая это сладость
 export const makeItem = (id, extra) => ({ k: ++counter, id, ...extra });
 
-export const emptyBox = (catalog) => ({
-  box: catalog.boxes[Math.min(1, catalog.boxes.length - 1)].id,
+export const emptyBox = () => ({
+  boxPrice: 0, // цена пустого бокса, её вписывают сами
   items: [],
   extras: [],
   n: 1,
@@ -24,7 +24,6 @@ export function normalizeBox(state, catalog) {
   const extras = visible(catalog.extras);
   return {
     ...state,
-    box: (findById(catalog.boxes, state.box) || catalog.boxes[0]).id,
     items: state.items.filter((i) => findById(sweets, i.id)),
     extras: state.extras.filter((id) => findById(extras, id)),
   };
@@ -32,7 +31,7 @@ export function normalizeBox(state, catalog) {
 
 // Наценка идёт только на сладости. Бокс и упаковка считаются по своей цене
 export function calcOrder(state, catalog) {
-  const box = findById(catalog.boxes, state.box);
+  const { boxPrice } = state;
   const qty = new Map();
   state.items.forEach(({ id }) => qty.set(id, (qty.get(id) || 0) + 1));
   const lines = [...qty].map(([id, n]) => {
@@ -41,19 +40,15 @@ export function calcOrder(state, catalog) {
   });
   const extras = catalog.extras.filter((e) => state.extras.includes(e.id));
   const one =
-    box.price + lines.reduce((sum, l) => sum + l.sum, 0) + extras.reduce((sum, e) => sum + e.price, 0);
-  return { box, qty, lines, extras, one, total: one * state.n };
+    boxPrice + lines.reduce((sum, l) => sum + l.sum, 0) + extras.reduce((sum, e) => sum + e.price, 0);
+  return { boxPrice, qty, lines, extras, one, total: one * state.n };
 }
 
-// Форма коробки зависит от размера бокса, а места внутри добавляются сами:
-// capacity только подсказывает, сколько ячеек нарисовать для начала
-export function boxGrid(capacity, count) {
-  const base = capacity || 12;
-  const shapeCols = Math.max(1, Math.ceil(Math.sqrt(base * 1.2)));
-  const shapeRows = Math.ceil(base / shapeCols);
-  if (count <= shapeCols * shapeRows) return { shapeCols, shapeRows, cols: shapeCols, rows: shapeRows };
-  const cols = Math.ceil(Math.sqrt((count * shapeCols) / shapeRows));
-  return { shapeCols, shapeRows, cols, rows: Math.ceil(count / cols) };
+// Сначала в коробке 5 на 4 места, а дальше они добавляются сами
+export function boxGrid(count) {
+  if (count <= 20) return { cols: 5, rows: 4 };
+  const cols = Math.ceil(Math.sqrt((count * 5) / 4));
+  return { cols, rows: Math.ceil(count / cols) };
 }
 
 /* ---------- ссылка на бокс и память браузера ---------- */
@@ -61,13 +56,13 @@ export function packBox(state) {
   const qty = {};
   state.items.forEach(({ id }) => { qty[id] = (qty[id] || 0) + 1; });
   const sweets = Object.entries(qty).map(([id, n]) => `${id}.${n}`).join('-');
-  return `b=${state.box}&s=${sweets}&e=${state.extras.join('-')}&n=${state.n}`;
+  return `b=${state.boxPrice}&s=${sweets}&e=${state.extras.join('-')}&n=${state.n}`;
 }
 
 export function unpackBox(query, catalog) {
   const p = new URLSearchParams(query);
-  const box = findById(catalog.boxes, p.get('b'));
-  if (!box) return null;
+  if (!p.has('b')) return null;
+  const boxPrice = Number(p.get('b')); // в старых ссылках здесь название размера, а не цена
   const items = [];
   (p.get('s') || '').split('-').forEach((part) => {
     const [id, n] = part.split('.');
@@ -75,7 +70,7 @@ export function unpackBox(query, catalog) {
     for (let i = 0; i < (Number(n) || 0) && items.length < MAX_ITEMS; i++) items.push(makeItem(id));
   });
   return {
-    box: box.id,
+    boxPrice: boxPrice >= 0 && boxPrice < 1e8 ? boxPrice : 0,
     items,
     extras: (p.get('e') || '').split('-').filter((id) => findById(catalog.extras, id)),
     n: Math.min(99, Math.max(1, parseInt(p.get('n'), 10) || 1)),
@@ -96,7 +91,7 @@ export function loadBox(catalog) {
   } catch {
     // начинаем с пустого бокса
   }
-  return emptyBox(catalog);
+  return emptyBox();
 }
 
 export function saveBox(state) {
